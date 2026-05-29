@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-mode="personal" data-font="outfit" data-radius="rounded">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MinhaAgenda Premium | O Organizador Definitivo</title>
+  <meta name="description" content="Um organizador diário, semanal e de reuniões totalmente personalizável para pessoas e empresas. Organize o seu dia de forma premium.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+  <meta name="theme-color" content="#0d9488">
+</head>
+<body>
+  <!-- Ambient background elements -->
+  <div class="glow-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="main-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <i data-lucide="calendar-check"></i>
+          </div>
+          <span class="logo-text">Plani<span class="text-accent">fy</span></span>
+        </div>
+        <button class="mobile-close-btn" id="mobile-sidebar-close" aria-label="Fechar menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- User Info Card -->
+      <div class="user-card-premium">
+        <div class="user-avatar" id="avatar-container">
+          <span id="user-initials">P</span>
+          <div class="user-status-dot"></div>
+        </div>
+        <div class="user-details">
+          <h4 id="user-display-name">Carregando...</h4>
+          <p id="user-role-badge">Modo Pessoal</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard" id="nav-btn-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="calendar" id="nav-btn-calendar">
+          <i data-lucide="calendar"></i>
+          <span>Agenda</span>
+        </button>
+        <button class="nav-item" data-tab="goals" id="nav-btn-goals">
+          <i data-lucide="target"></i>
+          <span>Metas Semanais</span>
+        </button>
+        <button class="nav-item" data-tab="meetings" id="nav-btn-meetings">
+          <i data-lucide="video"></i>
+          <span>Reuniões & Links</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer / Quick Stats -->
+      <div class="sidebar-stats">
+        <div class="stat-progress-container">
+          <div class="stat-progress-header">
+            <span>Metas da Semana</span>
+            <span id="sidebar-progress-percent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="active-mode-indicator">
+          <i data-lucide="sparkles" class="pulsing-icon"></i>
+          <span id="mode-hint-text">Foco em Produtividade</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WINDOW -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header class="main-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Abrir menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="greeting-area">
+            <h1 id="welcome-title">Bem-vindo(a)</h1>
+            <p id="current-full-date">Carregando data...</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Digital Clock -->
+          <div class="header-clock" id="digital-clock">00:00:00</div>
+          
+          <!-- Action Buttons -->
+          <div class="header-actions">
+            <button class="btn btn-accent btn-icon-text" id="header-quick-add-btn">
+              <i data-lucide="plus"></i>
+              <span>Novo Registro</span>
+            </button>
+            <button class="btn-circle btn-secondary" id="theme-settings-toggle" title="Personalizar App" aria-label="Abrir configurações de personalização">
+              <i data-lucide="palette"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT PANELS -->
+      <div class="content-container">
+        
+        <!-- DASHBOARD TAB -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="grid-layout">
+            <!-- Row 1: Metrics Cards -->
+            <div class="metric-cards-row">
+              <div class="glass-card metric-card animate-fade-in">
+                <div class="metric-icon border-blue">
+                  <i data-lucide="check-square" class="text-blue"></i>
+                </div>
+                <div class="metric-data">
+                  <span class="metric-label">Tarefas de Hoje</span>
+                  <h3 class="metric-value" id="dash-tasks-count">0 / 0</h3>
+                </div>
+              </div>
+              <div class="glass-card metric-card animate-fade-in" style="animation-delay: 0.1s">
+                <div class="metric-icon border-purple">
+                  <i data-lucide="video" class="text-purple"></i>
+                </div>
+                <div class="metric-data">
+                  <span class="metric-label">Reuniões Agendadas</span>
+                  <h3 class="metric-value" id="dash-meetings-count">0 hoje</h3>
+                </div>
+              </div>
+              <div class="glass-card metric-card animate-fade-in" style="animation-delay: 0.2s">
+                <div class="metric-icon border-teal">
+                  <i data-lucide="trending-up" class="text-teal"></i>
+                </div>
+                <div class="metric-data">
+                  <span class="metric-label">Produtividade</span>
+                  <h3 class="metric-value" id="dash-productivity">100%</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Main Overview & Weekly Goals Summary -->
+            <div class="row-2-grid">
+              <!-- Left Area: Today's Timeline / Tasks -->
+              <div class="glass-card today-timeline-card">
+                <div class="card-header">
+                  <h3 class="card-title">
+                    <i data-lucide="list-todo"></i>
+                    <span>Compromissos e Tarefas de Hoje</span>
+                  </h3>
+                  <button class="btn btn-sm btn-text" id="view-full-agenda-btn">Ver Agenda Completa</button>
+                </div>
+                <div class="timeline-container" id="dashboard-timeline">
+                  <!-- Today's items will be rendered dynamically -->
+                  <div class="empty-state">
+                    <i data-lucide="calendar-heart"></i>
+                    <p>Nenhum compromisso agendado para hoje. Aproveite o dia!</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Area: Weekly Goals & Quote -->
+              <div class="right-column-grid">
+                <!-- Weekly Goals Card -->
+                <div class="glass-card goals-summary-card">
+                  <div class="card-header">
+                    <h3 class="card-title">
+                      <i data-lucide="target"></i>
+                      <span>Foco Semanal</span>
+                    </h3>
+                    <button class="btn btn-sm btn-text" id="go-to-goals-btn">Gerenciar</button>
+                  </div>
+                  <div class="goals-list-compact" id="dashboard-goals-list">
+                    <!-- Goals will be rendered here -->
+                  </div>
+                </div>
+
+                <!-- Motivation Box -->
+                <div class="glass-card quote-card">
+                  <div class="quote-content">
+                    <p id="motivational-quote">"O sucesso é a soma de pequenos esforços repetidos dia após dia."</p>
+                    <span id="quote-author">— Robert Collier</span>
+                  </div>
+                  <div class="quote-decor">
+                    <i data-lucide="quote"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AGENDA / CALENDAR TAB -->
+        <section class="tab-panel" id="tab-calendar">
+          <div class="calendar-layout-container">
+            <!-- Calendar Sidebar (List & Categories) -->
+            <div class="calendar-sidebar-panel">
+              <!-- Category filters -->
+              <div class="glass-card category-filters-card">
+                <h4 class="sidebar-title">Categorias</h4>
+                <div class="category-list">
+                  <label class="category-item">
+                    <input type="checkbox" checked class="category-checkbox" data-category="work">
+                    <span class="cat-dot cat-work"></span>
+                    <span class="cat-label-text">Trabalho / Projetos</span>
+                  </label>
+                  <label class="category-item">
+                    <input type="checkbox" checked class="category-checkbox" data-category="personal">
+                    <span class="cat-dot cat-personal"></span>
+                    <span class="cat-label-text">Pessoal / Lazer</span>
+                  </label>
+                  <label class="category-item">
+                    <input type="checkbox" checked class="category-checkbox" data-category="meeting">
+                    <span class="cat-dot cat-meeting"></span>
+                    <span class="cat-label-text">Reuniões</span>
+                  </label>
+                  <label class="category-item">
+                    <input type="checkbox" checked class="category-checkbox" data-category="urgent">
+                    <span class="cat-dot cat-urgent"></span>
+                    <span class="cat-label-text">Urgente</span>
+                  </label>
+                  <label class="category-item">
+                    <input type="checkbox" checked class="category-checkbox" data-category="health">
+                    <span class="cat-dot cat-health"></span>
+                    <span class="cat-label-text">Saúde & Bem-estar</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Quick Statistics for Agenda -->
+              <div class="glass-card agenda-mini-stats">
+                <h4 class="sidebar-title">Estatísticas Mensais</h4>
+                <div class="mini-stats-grid">
+                  <div class="mini-stat-box">
+                    <h5 id="stats-total-events">0</h5>
+                    <p>Total Eventos</p>
+                  </div>
+                  <div class="mini-stat-box">
+                    <h5 id="stats-completed-events">0</h5>
+                    <p>Concluídos</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calendar Main Grid -->
+            <div class="calendar-main-panel glass-card">
+              <div class="calendar-header-toolbar">
+                <div class="calendar-nav-controls">
+                  <button class="btn-circle btn-secondary" id="cal-prev-btn" title="Mês anterior">
+                    <i data-lucide="chevron-left"></i>
+                  </button>
+                  <h2 id="calendar-month-year-title">Janeiro 2026</h2>
+                  <button class="btn-circle btn-secondary" id="cal-next-btn" title="Próximo mês">
+                    <i data-lucide="chevron-right"></i>
+                  </button>
+                </div>
+                <div class="calendar-view-modes">
+                  <button class="btn btn-secondary btn-sm active" id="btn-view-month">Mês</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-view-week">Semana</button>
+                  <button class="btn btn-accent btn-sm btn-icon-text" id="calendar-add-event-btn">
+                    <i data-lucide="plus"></i>
+                    <span>Agendar</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Month View Grid -->
+              <div class="calendar-grid-view" id="month-grid-view">
+                <div class="weekdays-row">
+                  <div>Dom</div>
+                  <div>Seg</div>
+                  <div>Ter</div>
+                  <div>Qua</div>
+                  <div>Qui</div>
+                  <div>Sex</div>
+                  <div>Sáb</div>
+                </div>
+                <div class="days-grid" id="calendar-days-grid">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- Week View Timeline -->
+              <div class="calendar-grid-view hidden" id="week-grid-view">
+                <div class="week-days-columns-header" id="week-header-cols">
+                  <!-- Dynamic column headers -->
+                </div>
+                <div class="week-timeline-body" id="week-timeline-events-grid">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GOALS TAB -->
+        <section class="tab-panel" id="tab-goals">
+          <div class="goals-layout-container">
+            <!-- Left: Stats and new goal creation -->
+            <div class="goals-side-panel">
+              <div class="glass-card goal-creator-card">
+                <h3 class="card-title">Nova Meta Semanal</h3>
+                <form id="new-goal-form" class="standard-form">
+                  <div class="form-group">
+                    <label for="goal-input-title">O que você quer alcançar?</label>
+                    <input type="text" id="goal-input-title" placeholder="Ex: Praticar exercícios 3x na semana" required autocomplete="off">
+                  </div>
+                  <div class="form-group">
+                    <label for="goal-priority-select">Prioridade</label>
+                    <select id="goal-priority-select">
+                      <option value="high">Alta Prioridade</option>
+                      <option value="medium" selected>Média Prioridade</option>
+                      <option value="low">Baixa Prioridade</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-accent btn-full">
+                    <i data-lucide="plus"></i>
+                    <span>Adicionar Meta</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="glass-card goals-progress-banner">
+                <div class="gauge-container">
+                  <svg class="progress-ring" width="120" height="120">
+                    <circle class="progress-ring__circle-bg" stroke="var(--bg-glass-heavy)" stroke-width="12" fill="transparent" r="50" cx="60" cy="60" />
+                    <circle class="progress-ring__circle" id="goal-gauge-fill" stroke="var(--primary-color)" stroke-width="12" stroke-dasharray="314.16" stroke-dashoffset="314.16" fill="transparent" r="50" cx="60" cy="60" />
+                  </svg>
+                  <div class="gauge-value" id="goal-gauge-percent">0%</div>
+                </div>
+                <div class="gauge-info">
+                  <h4>Desempenho da Semana</h4>
+                  <p id="goal-gauge-ratio">0 de 0 metas concluídas</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: List of weekly goals with filters -->
+            <div class="goals-main-panel glass-card">
+              <div class="goals-toolbar">
+                <h2>Suas Metas da Semana</h2>
+                <div class="goals-filters">
+                  <button class="btn btn-secondary btn-sm active" data-filter="all">Todas</button>
+                  <button class="btn btn-secondary btn-sm" data-filter="pending">Pendentes</button>
+                  <button class="btn btn-secondary btn-sm" data-filter="completed">Concluídas</button>
+                </div>
+              </div>
+
+              <div class="goals-list-container" id="goals-list-container">
+                <!-- Metas rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEETINGS & LINKS TAB -->
+        <section class="tab-panel" id="tab-meetings">
+          <div class="meetings-layout-container">
+            <!-- Form to schedule quick meeting details -->
+            <div class="meetings-creator-panel glass-card">
+              <h3 class="card-title">Criar Ficha de Reunião</h3>
+              <p class="subtitle-text">Crie rapidamente os detalhes de uma reunião e gere um link/convite elegante para compartilhar.</p>
+              
+              <form id="meeting-quick-form" class="standard-form">
+                <div class="form-group">
+                  <label for="meet-title">Título da Reunião</label>
+                  <input type="text" id="meet-title" placeholder="Ex: Alinhamento de Projeto" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="meet-date">Data</label>
+                    <input type="date" id="meet-date" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="meet-time">Horário</label>
+                    <input type="time" id="meet-time" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="meet-platform">Plataforma</label>
+                  <select id="meet-platform">
+                    <option value="Google Meet">Google Meet</option>
+                    <option value="Zoom">Zoom</option>
+                    <option value="Microsoft Teams">Microsoft Teams</option>
+                    <option value="Discord">Discord</option>
+                    <option value="Presencial">Presencial (Físico)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="meet-link">Link da Reunião (ou local)</label>
+                  <input type="text" id="meet-link" placeholder="Ex: https://meet.google.com/abc-defg-hij">
+                </div>
+                <div class="form-group">
+                  <label for="meet-agenda">Pauta / Tópicos</label>
+                  <textarea id="meet-agenda" rows="3" placeholder="Insira a pauta ou descrição da reunião..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-accent btn-full">
+                  <i data-lucide="video"></i>
+                  <span>Salvar & Gerar Convite</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Previews and share buttons -->
+            <div class="meetings-preview-panel glass-card">
+              <div class="preview-header">
+                <h3>Convite Inteligente</h3>
+                <span class="badge" id="meet-badge-platform">Plataforma</span>
+              </div>
+              <div class="invite-box-glass" id="invite-box-content">
+                <div class="invite-intro">🔔 VOCÊ FOI CONVIDADO PARA UMA REUNIÃO!</div>
+                <div class="invite-body">
+                  <h2 class="invite-title" id="preview-meet-title">Sem reuniões selecionadas</h2>
+                  <div class="invite-details">
+                    <p>📅 <strong>Data:</strong> <span id="preview-meet-date">--/--/----</span></p>
+                    <p>⏰ <strong>Horário:</strong> <span id="preview-meet-time">--:--</span></p>
+                    <p>🔗 <strong>Link/Local:</strong> <span id="preview-meet-link">Nenhum informado</span></p>
+                  </div>
+                  <div class="invite-divider"></div>
+                  <div class="invite-agenda">
+                    <strong>Pauta:</strong>
+                    <p id="preview-meet-agenda">Por favor, selecione uma reunião existente ou crie uma nova para visualizar os dados.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-actions">
+                <button class="btn btn-secondary" id="btn-copy-invite" disabled>
+                  <i data-lucide="copy"></i>
+                  <span>Copiar Convite</span>
+                </button>
+                <button class="btn btn-accent" id="btn-whatsapp-share" disabled>
+                  <i data-lucide="share-2"></i>
+                  <span>Enviar via WhatsApp</span>
+                </button>
+              </div>
+
+              <!-- List of scheduled meetings -->
+              <div class="meetings-list-box">
+                <h4 class="sidebar-title">Reuniões Salvas</h4>
+                <div class="saved-meetings-list" id="saved-meetings-list">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- RIGHT SETTINGS PANEL (COLLAPSIBLE DRAWER) -->
+    <div class="settings-drawer" id="settings-drawer">
+      <div class="drawer-header">
+        <h3>
+          <i data-lucide="settings"></i>
+          <span>Personalização do App</span>
+        </h3>
+        <button class="btn-circle btn-text" id="settings-drawer-close" aria-label="Fechar configurações">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        
+        <!-- Profile / Identity Config -->
+        <div class="settings-section">
+          <h4 class="section-title">Perfil</h4>
+          <div class="form-group">
+            <label for="setting-user-name">Nome do Usuário / Empresa</label>
+            <input type="text" id="setting-user-name" placeholder="Ex: Maria Silva ou Empresa XYZ">
+          </div>
+        </div>
+
+        <!-- Mode Toggle (Personal vs Corporate) -->
+        <div class="settings-section">
+          <h4 class="section-title">Modo de Operação</h4>
+          <div class="toggle-mode-group">
+            <button class="mode-select-btn active" data-mode-select="personal" id="mode-select-personal">
+              <i data-lucide="user"></i>
+              <span>Pessoal</span>
+            </button>
+            <button class="mode-select-btn" data-mode-select="business" id="mode-select-business">
+              <i data-lucide="briefcase"></i>
+              <span>Corporativo</span>
+            </button>
+          </div>
+          <p class="section-explanation" id="mode-explanation">O modo pessoal foca em objetivos de vida, tarefas flexíveis e cores harmônicas. O modo corporativo destaca reuniões e metas organizacionais.</p>
+        </div>
+
+        <!-- Dark/Light Theme -->
+        <div class="settings-section">
+          <h4 class="section-title">Tema do App</h4>
+          <div class="theme-select-grid">
+            <button class="theme-btn active" data-theme-select="dark" id="theme-btn-dark">
+              <i data-lucide="moon"></i>
+              <span>Deep Dark</span>
+            </button>
+            <button class="theme-btn" data-theme-select="light" id="theme-btn-light">
+              <i data-lucide="sun"></i>
+              <span>Sleek Light</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Brand / Accent Colors -->
+        <div class="settings-section">
+          <h4 class="section-title">Cor de Destaque</h4>
+          <div class="color-picker-grid">
+            <button class="color-dot active" data-color="teal" style="background-color: #0d9488;" title="Teal Neon"></button>
+            <button class="color-dot" data-color="violet" style="background-color: #7c3aed;" title="Violeta Real"></button>
+            <button class="color-dot" data-color="sunset" style="background-color: #ea580c;" title="Laranja Sunset"></button>
+            <button class="color-dot" data-color="emerald" style="background-color: #059669;" title="Verde Esmeralda"></button>
+            <button class="color-dot" data-color="rose" style="background-color: #db2777;" title="Rosa Choque"></button>
+            <button class="color-dot" data-color="blue" style="background-color: #2563eb;" title="Azul Elétrico"></button>
+          </div>
+        </div>
+
+        <!-- Typography Settings -->
+        <div class="settings-section">
+          <h4 class="section-title">Tipografia (Fonte)</h4>
+          <div class="font-select-group">
+            <button class="font-btn active" data-font-select="outfit">Outfit (Elegante)</button>
+            <button class="font-btn" data-font-select="inter">Inter (Técnica)</button>
+          </div>
+        </div>
+
+        <!-- Border Radius Styles -->
+        <div class="settings-section">
+          <h4 class="section-title">Arredondamento das Bordas</h4>
+          <div class="radius-select-group">
+            <button class="radius-btn" data-radius-select="sharp">Modern Sharp</button>
+            <button class="radius-btn active" data-radius-select="rounded">Organic Rounded</button>
+          </div>
+        </div>
+
+        <!-- Data management -->
+        <div class="settings-section data-section">
+          <h4 class="section-title">Gerenciar Dados</h4>
+          <button class="btn btn-secondary btn-full btn-icon-text text-danger" id="btn-clear-data">
+            <i data-lucide="trash-2"></i>
+            <span>Limpar Todos os Dados</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK EVENT MODAL -->
+  <div class="modal-backdrop hidden" id="event-modal">
+    <div class="glass-card modal-container">
+      <div class="modal-header">
+        <h3 id="modal-title">Novo Compromisso</h3>
+        <button class="btn-circle btn-text" id="modal-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="event-form" class="standard-form">
+        <input type="hidden" id="event-id">
+        
+        <div class="form-group">
+          <label for="event-title">Nome do Compromisso / Tarefa</label>
+          <input type="text" id="event-title" placeholder="Ex: Reunião com Fornecedor" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="event-date">Data</label>
+            <input type="date" id="event-date" required>
+          </div>
+          <div class="form-group">
+            <label for="event-category">Categoria</label>
+            <select id="event-category">
+              <option value="work">Trabalho / Projeto</option>
+              <option value="personal">Pessoal / Lazer</option>
+              <option value="meeting">Reunião</option>
+              <option value="urgent">Urgente</option>
+              <option value="health">Saúde & Bem-estar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="event-time-start">Início</label>
+            <input type="time" id="event-time-start" required>
+          </div>
+          <div class="form-group">
+            <label for="event-time-end">Fim</label>
+            <input type="time" id="event-time-end" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="event-description">Descrição / Detalhes</label>
+          <textarea id="event-description" rows="2" placeholder="Adicione observações importantes..."></textarea>
+        </div>
+
+        <div class="form-group flex-row checkbox-group">
+          <input type="checkbox" id="event-completed">
+          <label for="event-completed">Marcar como concluído</label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancelar</button>
+          <button type="button" class="btn btn-text text-danger hidden" id="modal-delete-btn">
+            <i data-lucide="trash-2"></i>
+            <span>Excluir</span>
+          </button>
+          <button type="submit" class="btn btn-accent" id="modal-submit-btn">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Initialize lucide icons at load
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
